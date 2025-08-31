@@ -5,7 +5,6 @@ Use AspectJ weaving to log private, protected and self-invoked methods that Spri
 - Weaving bridge: `WeavedAspect` delegates to the engine via `LoggedBridge`/`BridgeInstaller`.
 - Auto-switch: the autoconfiguration detects weaving and switches from the Spring AOP aspect to the bridge.
 
-
 ---
 
 ## When To Use Weaving
@@ -91,8 +90,26 @@ Notes
 
 Weave classes at build time. No `-javaagent` at runtime.
 
-- Gradle: use an AspectJ plugin (e.g., FreeFair) and include `WeavedAspect` on the aspect path.
+- Gradle: use an AspectJ plugin (e.g., FreeFair) and include this library on the AspectJ aspect path.
 - Maven: `aspectj-maven-plugin` with `<aspectLibraries>` containing this library and your `aop.xml` on the classpath.
+
+Gradle (Groovy) with FreeFair post-compile weaving
+```groovy
+plugins {
+  id 'java'
+  id 'io.freefair.aspectj.post-compile-weaving' version '8.6'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+  implementation "io.github.darkona:logged:1.4.0"        // use your version
+  aspect        "io.github.darkona:logged:1.4.0"        // add to AspectJ aspect path
+}
+
+// Keep your aop.xml in resources so it’s on the classpath
+// src/main/resources/META-INF/aop.xml
+```
 
 Minimal Maven example
 ```xml
