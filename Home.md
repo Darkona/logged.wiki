@@ -7,15 +7,15 @@ SLF4J backend (Logback/Log4j2)
 Optional: AspectJ weaver (for LTW/CTW) and OpenTelemetry API/SDK
 Index
 
-[[@Logged — Defaults and Options|Annotation (@Logged)]]
-[[Logged + SLF4J — Base Configuration|Configuration (SLF4J)]]
-[[MDC Plugin — Full Configuration|Plugin: MDC]]
-[[OpenTelemetry Plugin — Full Configuration|Plugin: OpenTelemetry]]
-[[Aspect Weaving (AspectJ) — Private/Self Calls|AspectJ Weaving]]
-[[Colors Package — Reference|Colors]]
-[[Utilities — Extended Documentation|Utils]]
-[[Public API — Package io.github.darkona.logged.api|API Overview]]
-[[Integration Recipes — OTLP (Tempo) + Loki with Logged|Integration Recipes]]
+* [Annotation & Defaults](https://github.com/Darkona/logged/wiki/@Logged-%E2%80%94-Defaults-and-Options)
+* [Logged & Slf4j Defaults and Configuration](https://github.com/Darkona/logged/wiki/Logged---SLF4J-%E2%80%94-Base-Configuration)
+* [MDC Plugin](https://github.com/Darkona/logged/wiki/MDC-Plugin-%E2%80%94-Full-Configuration)
+* [OpenTelemetry Plugin](https://github.com/Darkona/logged/wiki/OpenTelemetry-Plugin-%E2%80%94-Full-Configuration)
+* [Aspect Weaving](https://github.com/Darkona/logged/wiki/Aspect-Weaving)
+* [Colors](https://github.com/Darkona/logged/wiki/Colors)
+* [Utilities](https://github.com/Darkona/logged/wiki/Utilities-%E2%80%94-Extended-Documentation)
+* [Public API](https://github.com/Darkona/logged/wiki/Public-API)
+
 Quick Start
 
 import io.github.darkona.logged.Logged;
