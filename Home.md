@@ -62,8 +62,3 @@ Performance
 Disable what you don’t need per method: onCall=false, args=false, returnValue=NONE
 Use global threshold promotion to flag slow calls without verbose templates
 Explore More
-
-See [[Configuration (SLF4J)]] for templates and decorators
-See [[Plugin: MDC]] to enrich logs with contextual keys
-See [[Plugin: OpenTelemetry]] to correlate logs and traces
-See [[Integration Recipes]] for Docker/K8s/agent setups
