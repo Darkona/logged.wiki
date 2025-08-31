@@ -18,17 +18,23 @@ Index
 
 Quick Start
 
+```java
 import io.github.darkona.logged.Logged;
 
 @Logged
 String greet(String name) { return "Hello, " + name; }
 Gradle (Groovy)
+```
 
+```groovy
 dependencies {
   implementation "io.github.darkona:logged:1.4.0" // replace with your version
 }
+```
+
 Minimal Configuration (YAML)
 
+```yaml
 logged:
   enabled: true
   color: true
@@ -36,7 +42,8 @@ logged:
   useUtf8: true
   maxValueLength: 2048
 Templates Cheat Sheet
-
+```
+```
 Class/method: {c} simple, {C} FQCN, {m} method
 Arguments/return: {a}, {rV}, {rC}
 Duration: {d} ms
@@ -46,6 +53,7 @@ Depth text: {h}
 MDC: {mdc.<key>}
 Defaults: {token:default}, escape with {{ }}
 Weaving Quickstart (optional)
+```
 
 LTW
 Add aspectjweaver as runtime dep and start the JVM with -javaagent:/path/aspectjweaver.jar
