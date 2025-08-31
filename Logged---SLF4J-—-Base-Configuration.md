@@ -1,5 +1,3 @@
-# Logged + SLF4J — Base Configuration
-
 This page explains the base configuration for the Logged library using the default SLF4J plugin. All examples use Spring Boot application.yaml keys. Replace with application.properties as needed.
 
 ---
