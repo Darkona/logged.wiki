@@ -1,5 +1,3 @@
-# OpenTelemetry Plugin — Full Configuration
-
 This page documents the OpenTelemetry plugin, which creates INTERNAL spans around `@Logged` method calls and enriches them with code/args metadata. It can optionally write the span name to MDC.
 
 ---
