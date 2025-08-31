@@ -1,9 +1,6 @@
 # @Logged — Defaults and Options
 
-This page documents how to use the `@Logged` annotation, its defaults, and all available options. It is based on the source code in this repository to ensure accuracy.
-
-- Source: `src/main/java/io/github/darkona/logged/Logged.java`
-- Global properties: `src/main/java/io/github/darkona/logged/LoggedProperties.java`
+This page documents how to use the `@Logged` annotation, its defaults, and all available options. 
 
 ---
 
@@ -16,7 +13,7 @@ This page documents how to use the `@Logged` annotation, its defaults, and all a
 - Exceptions
 - Execution duration
 - Optional markers and custom messages
-- Redaction by name/position, by type, or by regex pattern
+- Masking by name/position, by type, or by regex pattern
 
 Works with SLF4J (Logback/Log4j2). Spring Boot autoconfiguration wires it by default.
 
@@ -33,7 +30,7 @@ Unless overridden, a method annotated with `@Logged`:
 - Uses levels: `INFO` for entry/return, `ERROR` for exceptions.
 - Does not include stack traces (disabled by default).
 - No per-method slow-call threshold (disabled with `-1`).
-- No redaction/masking unless configured.
+- No masking unless configured.
 - No extra markers unless specified.
 
 ---
@@ -59,10 +56,10 @@ All attributes are optional and have sensible defaults. Apply `@Logged` on a met
 | `level` | `org.slf4j.event.Level` | `INFO` | Base level for entry/return logs. |
 | `exceptionLevel` | `org.slf4j.event.Level` | `ERROR` | Level for exception logs. |
 | `logStackTrace` | `boolean` | `false` | Include stack trace when logging exceptions. |
-| `redactArgValues` | `String[]` | `{}` | Redact by argument name. |
-| `redactAtPos` | `int[]` | `{}` | Redact by 0-based position. |
-| `redactTypes` | `Class<?>[]` | `{}` | Redact when runtime type is assignable to any listed class. |
-| `redactPatterns` | `String[]` | `{}` | Redact when `toString()` matches any regex. |
+| `maskArgValues` | `String[]` | `{}` | Mask by argument name. |
+| `maskAtPos` | `int[]` | `{}` | Mask by 0-based position. |
+| `maskTypes` | `Class<?>[]` | `{}` | Mask when runtime type is assignable to any listed class. |
+| `maskPatterns` | `String[]` | `{}` | Mask when `toString()` matches any regex. |
 | `maskReturn` | `boolean` | `false` | Mask the return value in logs. |
 | `markers` | `String[]` | `{}` | Extra markers to attach to all logs from this method. |
 
@@ -74,7 +71,7 @@ enum Values { NONE, ALL, NULL }
 
 Notes
 
-- Type/pattern-based redaction applies to argument values and to return values.
+- Type/pattern-based masking applies to argument values and to return values.
 - When a threshold is active and exceeded, the engine may promote the effective level (see global config) and attach the `slowMarker` if set.
 
 ---
@@ -93,13 +90,13 @@ logged:
   useUtf8: true
   maxValueLength: 2048
 
-  # Redaction
-  redactMask: "*****"
-  redactLength: 5
-  redactPatterns: []
-  redactTypeNames: []
-  failOnInvalidRedactPatterns: false
-  failOnUnresolvedRedactTypes: false
+  # Masking
+  maskString: "*****"
+  maskLength: 5
+  maskPatterns: []
+  maskTypeNames: []
+  failOnInvalidMaskPatterns: false
+  failOnUnresolvedMaskTypes: false
   maskReturn: false
 
   # Thresholds
@@ -109,9 +106,9 @@ logged:
 
   # Icons (optional, when not using themes)
   useIconTheme: false
-  entryIcon: ">>"
-  exitIcon:  "<<"
-  throwIcon: "!!"
+  callIcon: ">>"
+  returnIcon:  "<<"
+  exceptionIcon: "!!"
   depthIcon: ">"
 ```
 
@@ -155,22 +152,22 @@ Hide all argument values
 void createUser(String user, String password) { /* ... */ }
 ```
 
-Redact by name and position
+Mask by name and position
 
 ```java
 @Logged(
-  redactArgValues = {"password", "secret"},
-  redactAtPos = {1} // second parameter
+  maskArgValues = {"password", "secret"},
+  maskAtPos = {1} // second parameter
 )
 void login(String user, String password) { /* ... */ }
 ```
 
-Redact by type and regex pattern
+Mask by type and regex pattern
 
 ```java
 @Logged(
-  redactTypes = {java.util.UUID.class},
-  redactPatterns = {"(?i)token|secret|pwd=\\w+"}
+  maskTypes = {java.util.UUID.class},
+  maskPatterns = {"(?i)token|secret|pwd=\\w+"}
 )
 void updateToken(String token, java.util.UUID id) { /* ... */ }
 ```
@@ -215,14 +212,14 @@ void charge(/* ... */) { /* ... */ }
 Class-level defaults with method overrides
 
 ```java
-@Logged(level = org.slf4j.event.Level.DEBUG, argValues = Logged.Values.NONE)
+@Logged(level = DEBUG, argValues = Logged.Values.NONE)
 class UserService {
 
   // Inherits DEBUG and no arg values
   public void create(/* ... */) { /* ... */ }
 
   // Override for this method
-  @Logged(argValues = Logged.Values.ALL, level = org.slf4j.event.Level.INFO)
+  @Logged(argValues = Logged.Values.ALL, level = INFO)
   public void find(/* ... */) { /* ... */ }
 }
 ```
@@ -232,7 +229,7 @@ class UserService {
 ## Best Practices
 
 - Use `argValues = NONE` on public-facing boundaries; enable `ALL` only where risk is low.
-- Prefer `redactTypes` for sensitive classes (credentials, tokens) and complement with `redactPatterns` for strings.
+- Prefer `maskTypes` for sensitive classes (credentials, tokens) and complement with `maskPatterns` for strings.
 - Enable a global `threshold.warnMs` (e.g., 250 ms) and fine-tune with `warnIfOverMs` for critical paths.
 - Annotate at class level for consistent defaults; override only where needed.
 - Turn on `logStackTrace` selectively where stacks add value and won’t overwhelm logs.
@@ -244,3 +241,10 @@ class UserService {
 - Annotation definition: `src/main/java/io/github/darkona/logged/Logged.java:1`
 - Global properties: `src/main/java/io/github/darkona/logged/LoggedProperties.java:1`
 
+---
+
+## Precedence & Repeatability
+
+- Precedence: a method-level `@Logged` overrides a class-level `@Logged` for that method. Only one set of options is applied.
+- Not repeatable: `@Logged` is not marked `@Repeatable`, and the engine reads a single annotation (`method` if present, else `class`). You cannot stack two `@Logged` on the same element to emit multiple logs (e.g., INFO and DEBUG at once).
+- If you need multiple outputs/levels from a single call, consider emitting an additional manual log in your method, or open a feature request to discuss a repeatable/compound design.
