@@ -2,10 +2,6 @@
 
 This page documents the OpenTelemetry plugin, which creates INTERNAL spans around `@Logged` method calls and enriches them with code/args metadata. It can optionally write the span name to MDC.
 
-- Source: `src/main/java/io/github/darkona/logged/plugins/otel/LoggedOpenTelemetryPlugin.java:1`
-- Properties: `src/main/java/io/github/darkona/logged/plugins/otel/LoggedOpenTelemetryProperties.java:1`
-- Auto-config: `src/main/java/io/github/darkona/logged/plugins/otel/LoggedOpenTelemetryConfig.java:1`
-
 ---
 
 ## Overview
