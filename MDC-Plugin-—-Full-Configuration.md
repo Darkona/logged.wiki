@@ -1,5 +1,3 @@
-# MDC Plugin — Full Configuration
-
 This page documents the Logged MDC plugin, which writes per-invocation metadata to SLF4J MDC and clears it on completion.
 
 
