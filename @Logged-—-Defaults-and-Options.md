@@ -1,5 +1,3 @@
-# @Logged — Defaults and Options
-
 This page documents how to use the `@Logged` annotation, its defaults, and all available options. 
 
 ---
